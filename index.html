@@ -5,16 +5,24 @@
 .hid{display:none!important}.shk{animation:s .3s}@keyframes s{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .nav{background:#131a29;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b}
 .wal{background:#0f172a;padding:4px 10px;border-radius:15px;border:1px solid #fbbf24;color:#fbbf24;font-weight:bold}
-.box{max-width:440px;margin:12px auto;padding:0 10px}.crd{background:#131a29;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #1e293b}
+.box{max-width:450px;margin:10px auto;padding:0 8px}.crd{background:#131a29;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #1e293b}
 input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:15px;text-align:center}
-.btn{background:#10b981;color:#fff;border:0;padding:11px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;width:100%;margin-top:5px}
-.gld{background:#fbbf24;color:#000}.out{background:0;border:1px solid #475569;margin-top:6px}
+.btn{background:#10b981;color:#fff;border:0;padding:11px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;width:100%;margin-top:5px}
+.gld{background:linear-gradient(45deg,#d97706,#fbbf24);color:#000}.out{background:0;border:1px solid #475569;margin-top:6px}
 .grd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.til{background:#1e293b;padding:12px 6px;border-radius:12px;border:1px solid #334155;cursor:pointer}
-.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}.hg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.hm-box{background:linear-gradient(180deg,#4c1d95,#1e1b4b);border:3px solid #fbbf24;border-radius:14px;padding:8px;margin:8px 0}
+.hm-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.hm-cel{aspect-ratio:1;background:rgba(15,23,42,.85);border-radius:6px;border:1px solid #6d28d9;font-size:20px;display:flex;justify-content:center;align-items:center;transition:.25s}
+.hm-win{background:#fbbf24!important;color:#000;transform:scale(1.1);box-shadow:0 0 10px #fbbf24}
+.hm-mult{background:radial-gradient(#f59e0b,#b45309)!important;color:#fff;font-size:12px;font-weight:bold;border-color:#fde047}
+.tr-box{background:linear-gradient(180deg,#064e3b,#022c22);border:2px solid #10b981;border-radius:12px;padding:8px;margin:8px 0}
+.tr-row{display:grid;grid-template-columns:65px repeat(5,1fr);gap:4px;align-items:center;margin:3px 0;padding:3px;border-radius:6px;background:rgba(0,0,0,.3)}
+.tr-act{background:rgba(251,191,36,.2);border:1px solid #fbbf24}
+.tr-apl{aspect-ratio:1;background:#065f46;border-radius:6px;display:flex;justify-content:center;align-items:center;font-size:18px;cursor:pointer;border:1px solid #34d399}
+.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
 .cel{aspect-ratio:1;background:#1e293b;border-radius:8px;border:1px solid #334155;font-size:16px;display:flex;justify-content:center;align-items:center;cursor:pointer;font-weight:bold}
-.saf{background:#064e3b;border-color:#10b981}.hon{background:#78350f;border-color:#fbbf24;color:#fbbf24;font-size:13px}.bmb{background:#7f1d1d;border-color:#ef4444}
-.trl{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:7px 12px;border-radius:8px;margin:4px 0;border:1px solid #334155}.tra{border-color:#fbbf24}
-.whl{width:95px;height:95px;border-radius:50%;border:5px solid #fbbf24;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:22px;background:conic-gradient(#10b981 0 90deg,#ef4444 90deg 180deg,#f59e0b 180deg 270deg,#3b82f6 270deg 360deg);transition:transform 1.3s ease-out}
+.saf{background:#064e3b;border-color:#10b981}.bmb{background:#7f1d1d;border-color:#ef4444}
+.whl{width:90px;height:90px;border-radius:50%;border:5px solid #fbbf24;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:22px;background:conic-gradient(#10b981 0 90deg,#ef4444 90deg 180deg,#f59e0b 180deg 270deg,#3b82f6 270deg 360deg);transition:transform 1.3s ease-out}
 .row{display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #1e293b;font-size:13px}
 </style></head><body>
 <div class="nav hid" id="nav"><strong style="color:#fbbf24">⚡ فورسا</strong><div><span class="wal">🪙 <span id="bal">0</span></span> <button onclick="location.reload()" style="background:#334155;color:#fff;border:0;padding:4px 8px;border-radius:6px">خروج</button></div></div>
@@ -22,32 +30,110 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #3
   <div class="crd" id="vL"><h2 style="color:#fbbf24;margin:0">⚡ فورسا VIP</h2><p style="color:#94a3b8;font-size:12px">نقاط افتراضية ترفيهية</p><input id="uIn" placeholder="الاسم (Samo7)"><input id="pIn" type="password" placeholder="كلمة المرور (1234)"><button class="btn" onclick="lgn()">دخول / تسجيل</button><div id="st" style="color:#38bdf8;font-size:12px;margin-top:6px"></div></div>
   <div id="vB" class="hid">
     <div class="crd" style="display:flex;justify-content:space-between;align-items:center;padding:10px"><div><strong id="uN" style="color:#fbbf24"></strong> <span id="vip" style="background:#334155;padding:2px 6px;border-radius:6px;font-size:11px;color:#fbbf24"></span></div><button onclick="fPt()" style="background:#059669;color:#fff;border:0;padding:5px 8px;border-radius:6px;font-size:12px">+50 مجاناً</button></div>
-    <div class="grd"><div class="til" onclick="go('H')">🍯 <strong>هاني ماني 1000</strong></div><div class="til" onclick="go('T')">🌳 <strong>الشجرة</strong></div><div class="til" onclick="go('C')">🚀 <strong>الصاروخ</strong></div><div class="til" onclick="go('M')">💣 <strong>الألغام</strong></div><div class="til" style="grid-column:span 2" onclick="go('W')">🎡 <strong>عجلة الحظ</strong></div></div>
+    <div class="grd"><div class="til" style="border-color:#fbbf24" onclick="go('H')">🍯 <strong>هاني ماني 1000</strong></div><div class="til" style="border-color:#10b981" onclick="go('T')">🍎 <strong>تفاحة الحظ (الشجرة)</strong></div><div class="til" onclick="go('C')">🚀 <strong>الصاروخ</strong></div><div class="til" onclick="go('M')">💣 <strong>الألغام</strong></div><div class="til" style="grid-column:span 2" onclick="go('W')">🎡 <strong>عجلة الحظ</strong></div></div>
     <div class="crd" style="margin-top:10px"><h4 style="margin:0 0 6px;color:#fbbf24">🏆 المتصدرون</h4><div id="top"></div></div>
   </div>
-  <div class="crd hid" id="vH"><h3>🍯 هاني ماني 1000</h3><div class="hg" id="hG"></div><input type="number" id="hB" value="10"><button class="btn gld" id="hGo" onclick="rH()">ابدأ (3 محاولات)</button><button class="btn out" onclick="go('B')">رجوع</button></div>
-  <div class="crd hid" id="vT"><h3>🌳 الشجرة السحرية</h3><div style="color:#fbbf24;font-weight:bold">الربح: <span id="tW">0</span></div><div id="tL"></div><input type="number" id="tB" value="10"><button class="btn" id="tGo" onclick="rT()">تسلق</button><button class="btn gld hid" id="tOut" onclick="oT()">سحب</button><button class="btn out" onclick="go('B')">رجوع</button></div>
+  <div class="crd hid" id="vH">
+    <h3 style="color:#fbbf24;margin:0">🍯 Honey Money 1000</h3>
+    <div id="hFS" style="color:#34d399;font-size:12px;font-weight:bold"></div>
+    <div class="hm-box"><div class="hm-grid" id="hG"></div></div>
+    <div id="hMsg" style="color:#fbbf24;font-weight:bold;font-size:13px;min-height:20px">طابق 8 رموز في أي مكان + مضاعفات حتى 1000x!</div>
+    <input type="number" id="hB" value="10" min="5">
+    <button class="btn gld" id="hGo" onclick="rH()">تدوير (SPIN) 🍯</button>
+    <button class="btn out" onclick="go('B')">رجوع</button>
+  </div>
+  <div class="crd hid" id="vT">
+    <h3 style="color:#10b981;margin:0">🍎 Apple of Fortune (الشجرة)</h3>
+    <div style="color:#fbbf24;font-weight:bold;margin:4px 0">الربح الحالي: <span id="tW">0</span> 🪙</div>
+    <div class="tr-box" id="tL"></div>
+    <input type="number" id="tB" value="10" min="5">
+    <button class="btn" id="tGo" onclick="rT()">ابدأ اللعبة</button>
+    <button class="btn gld hid" id="tOut" onclick="oT()">سحب الأرباح</button>
+    <button class="btn out" onclick="go('B')">رجوع</button>
+  </div>
   <div class="crd hid" id="vC"><h3>🚀 الصاروخ</h3><div style="background:#060911;padding:15px;border-radius:10px;margin:8px 0"><div id="rE" style="font-size:26px">🚀</div><div id="cM" style="font-size:32px;font-weight:bold;color:#10b981">1.00x</div><div id="cS" style="font-size:12px;color:#94a3b8">جاهز</div></div><input type="number" id="cB" value="10"><button class="btn" id="cGo" onclick="rC()">إقلاع</button><button class="btn gld hid" id="cOut" onclick="oC()">سحب</button><button class="btn out" onclick="go('B')">رجوع</button></div>
   <div class="crd hid" id="vM"><h3>💣 الألغام</h3><div style="color:#fbbf24;font-weight:bold">الربح: <span id="mW">0</span></div><div class="mg" id="mG"></div><input type="number" id="mB" value="10"><button class="btn" id="mGo" onclick="rM()">ابدأ</button><button class="btn gld hid" id="mOut" onclick="oM()">سحب</button><button class="btn out" onclick="go('B')">رجوع</button></div>
   <div class="crd hid" id="vW"><h3>🎡 عجلة الحظ</h3><div class="whl" id="wE">🎯</div><div id="wS" style="color:#fbbf24;font-weight:bold;min-height:18px"></div><input type="number" id="wB" value="10"><button class="btn gld" id="wGo" onclick="rW()">أدر العجلة</button><button class="btn out" onclick="go('B')">رجوع</button></div>
 </div>
 <script>
 const U='https://'+'yvxdftletzkdtyvqkjec.supabase.co/rest/v1/profiles',K='sb_publishable_VMI3umbyNO3vOlYaVyQGKw_vCZK04o2',H={'apikey':K,'Content-Type':'application/json','Prefer':'return=representation'},$=i=>document.getElementById(i);
-let me=0,tm=0,ml=1,cp=1,cb=0,ma=0,bm=[],mw=0,ha=0,hp=0,hb=0,ta=0,tl=0,tw=0,wd=0;
-function fx(w){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=w?600:150;o.connect(a.destination);o.start();setTimeout(()=>o.stop(),200)}catch(e){}if(!w){$('mb').classList.add('shk');setTimeout(()=>$('mb').classList.remove('shk'),300)}}
+let me=0,tm=0,ml=1,cp=1,cb=0,ma=0,bm=[],mw=0,ta=0,tl=0,tw=0,wd=0,fSpn=0,spn=0;
+function fx(w){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=w?650:160;o.connect(a.destination);o.start();setTimeout(()=>o.stop(),180)}catch(e){}if(!w){$('mb').classList.add('shk');setTimeout(()=>$('mb').classList.remove('shk'),300)}}
 function vp(){const b=me.balance;$('vip').innerText=b>=1e3?'أسطوري👑':b>=500?'ذهبي🥇':b>=200?'فضي🥈':'برونزي🥉'}
 async function sb(b){b=Math.floor(Math.max(0,b));const r=await fetch(U+'?id=eq.'+me.id,{method:'PATCH',headers:H,body:JSON.stringify({balance:b})}),d=await r.json();if(d[0]){me=d[0];$('bal').innerText=me.balance;vp()}}
 async function lgn(){const n=$('uIn').value.trim(),p=$('pIn').value.trim()||'1234';if(!n)return $('st').innerText='اكتب اسمك';$('st').innerText='جاري الدخول...';const r=await fetch(U+'?username=eq.'+encodeURIComponent(n)+'&select=*',{headers:H}),d=await r.json();if(d[0]){if(d[0].password&&d[0].password!==p)return $('st').innerText='كلمة مرور خاطئة';me=d[0]}else{const c=await fetch(U,{method:'POST',headers:H,body:JSON.stringify({username:n,password:p,balance:100})});me=(await c.json())[0]}$('vL').classList.add('hid');$('nav').classList.remove('hid');$('uN').innerText=me.username;$('bal').innerText=me.balance;vp();go('B')}
 async function fPt(){await sb(me.balance+50);fx(1);tp()}
 async function tp(){const r=await fetch(U+'?select=username,balance&order=balance.desc&limit=5',{headers:H}),d=await r.json();$('top').innerHTML=d.map((x,i)=>`<div class="row"><span>#${i+1} ${x.username}</span><strong>${x.balance}🪙</strong></div>`).join('')}
 function go(v){clearInterval(tm);['B','H','T','C','M','W'].forEach(x=>$('v'+x).classList.add('hid'));$('v'+v).classList.remove('hid');if(v=='B')tp();if(v=='M')dM();if(v=='H')dH();if(v=='T')dT()}
-function dH(){$('hG').innerHTML='';for(let i=0;i<16;i++)$('hG').innerHTML+=`<div class="cel" id="h${i}" onclick="hH(${i})">🍯</div>`}
-async function rH(){const b=+$('hB').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');hb=b;hp=3;ha=1;await sb(me.balance-b);dH();$('hGo').classList.add('hid')}
-async function hH(i){if(!ha||hp<=0)return;const c=$('h'+i);if(c.innerText!='🍯')return;hp--;const p=[0,0,0.5,1,1.5,2,5,10,50,1000],m=p[Math.floor(Math.random()*(Math.random()<.94?7:10))];c.classList.add('hon');c.innerText=m+'x';if(m>0){await sb(me.balance+Math.floor(hb*m));fx(1)}else fx(0);if(!hp){ha=0;$('hGo').classList.remove('hid')}}
-const tM=[1.3,1.8,2.5,4,8];function dT(){$('tL').innerHTML=[4,3,2,1,0].map(l=>`<div class="trl ${ta&&tl==l?'tra':''}"><span>فرع ${l+1} (${tM[l]}x)</span><div>${ta&&tl==l?'<button onclick="pT()" style="background:#10b981;border:0;border-radius:5px;padding:3px 8px">🍎</button> <button onclick="pT()" style="background:#10b981;border:0;border-radius:5px;padding:3px 8px">🍏</button>':'🌿'}</div></div>`).join('')}
-async function rT(){const b=+$('tB').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');tw=b;tl=0;ta=1;await sb(me.balance-b);$('tW').innerText=tw;$('tGo').classList.add('hid');$('tOut').classList.remove('hid');dT()}
-function pT(){if(!ta)return;if(Math.random()<.32){ta=0;fx(0);$('tW').innerText='0 (انكسر!)';$('tOut').classList.add('hid');$('tGo').classList.remove('hid');dT()}else{fx(1);tw=Math.floor(tw*(tM[tl]/(tl?tM[tl-1]:1)));$('tWin').innerText=tw;tl++;tl>=5?oT():dT()}}
+
+/* هاني ماني 1000 - شبكة 6x5 وتوالي السقوط */
+const hSyms=['🍇','🍉','🍓','🍌','👑','🍯','🐝'],hPay={'🍇':.25,'🍉':.4,'🍓':.5,'🍌':.8,'👑':1.5,'🍯':3};
+function rndSym(){const r=Math.random();return r<.24?'🍇':r<.46?'🍉':r<.66?'🍓':r<.82?'🍌':r<.92?'👑':r<.97?'🍯':'🐝'}
+function dH(){$('hG').innerHTML='';for(let i=0;i<30;i++)$('hG').innerHTML+=`<div class="hm-cel" id="hc${i}">${hSyms[i%6]}</div>`}
+async function rH(){
+  if(spn)return;const b=+$('hB').value;
+  if(fSpn<=0&&(!b||b>me.balance))return alert('الرصيد لا يكفي');
+  spn=1;$('hGo').disabled=1;$('hMsg').innerText='جاري السقوط...';
+  if(fSpn>0){fSpn--;$('hFS').innerText='🎁 لفات مجانية: '+fSpn}else{await sb(me.balance-b);$('hFS').innerText=''}
+  let g=[];for(let i=0;i<30;i++){const el=$('hc'+i);el.className='hm-cel';let s=rndSym();if(Math.random()<.08){let m=[2,5,10,25,50,100,1000][Math.floor(Math.random()*(Math.random()<.92?4:7))];s='M:'+m}g.push(s);renderHC(i,s)}
+  await cascadeHoney(g,b,0,0);
+}
+function renderHC(i,s){const el=$('hc'+i);if(s.startsWith('M:')){el.className='hm-cel hm-mult';el.innerText=s.split(':')[1]+'x'}else{el.className='hm-cel';el.innerText=s}}
+async function cascadeHoney(g,b,accWin,multSum){
+  await new Promise(r=>setTimeout(r,450));
+  let counts={},bees=0;g.forEach(s=>{if(s==='🐝')bees++;else if(!s.startsWith('M:'))counts[s]=(counts[s]||0)+1});
+  let winSyms=Object.keys(counts).filter(k=>counts[k]>=8);
+  if(winSyms.length>0){
+    let stepWin=0;winSyms.forEach(k=>{stepWin+=b*hPay[k]*(counts[k]>=12?3:counts[k]>=10?2:1)});
+    for(let i=0;i<30;i++)if(winSyms.includes(g[i]))$('hc'+i).classList.add('hm-win');
+    fx(1);await new Promise(r=>setTimeout(r,400));
+    for(let i=0;i<30;i++)if(winSyms.includes(g[i])){g[i]=rndSym();renderHC(i,g[i])}
+    return cascadeHoney(g,b,accWin+stepWin,multSum);
+  }
+  g.forEach(s=>{if(s.startsWith('M:'))multSum+=+s.split(':')[1]});
+  if(bees>=4){fSpn+=10;$('hFS').innerText='🎉 10 لفات مجانية! ('+fSpn+')';fx(1)}
+  let finalWin=accWin*(multSum>0?multSum:1);
+  if(finalWin>0){finalWin=Math.floor(finalWin);await sb(me.balance+finalWin);fx(1);$('hMsg').innerText=`🔥 ربحت ${finalWin} نقطة! ${multSum>0?'(مضاعف '+multSum+'x)':''}`}
+  else $('hMsg').innerText='حظاً أوفر! أعد التدوير';
+  spn=0;$('hGo').disabled=0;
+}
+
+/* تفاحة الحظ (الشجرة - 10 مستويات × 5 تفاحات) */
+const trM=[1.23,1.54,1.93,2.41,4.02,6.71,11.18,27.97,69.93,349.68];
+const trBad=[1,1,1,1,2,2,2,3,3,4];
+let trBoard=[];
+function dT(){
+  let html='';
+  for(let r=9;r>=0;r--){
+    let act=(ta&&tl===r);
+    html+=`<div class="tr-row ${act?'tr-act':''}"><span style="font-size:11px;color:#fbbf24">${trM[r]}x</span>`;
+    for(let c=0;c<5;c++){
+      let icon='🍏';
+      if(trBoard[r]){icon=trBoard[r][c]==='G'?'🍎':trBoard[r][c]==='B'?'🐛':'🍏'}
+      html+=`<div class="tr-apl" onclick="pT(${r},${c})">${icon}</div>`;
+    }
+    html+='</div>';
+  }
+  $('tL').innerHTML=html;
+}
+async function rT(){
+  const b=+$('tB').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');
+  tw=b;tl=0;ta=1;trBoard=[];await sb(me.balance-b);
+  $('tW').innerText=tw;$('tGo').classList.add('hid');$('tOut').classList.remove('hid');dT();
+}
+function pT(r,c){
+  if(!ta||r!==tl)return;
+  let bads=[];while(bads.length<trBad[r]){let x=Math.floor(Math.random()*5);if(!bads.includes(x))bads.push(x)}
+  trBoard[r]=Array(5).fill('G');bads.forEach(x=>trBoard[r][x]='B');
+  if(bads.includes(c)){
+    ta=0;fx(0);$('tW').innerText='0 (تفاحة فاسدة 🐛!)';$('tOut').classList.add('hid');$('tGo').classList.remove('hid');dT();
+  }else{
+    fx(1);tw=Math.floor(+$('tB').value*trM[r]);$('tW').innerText=tw;tl++;
+    if(tl>=10)oT();else dT();
+  }
+}
 async function oT(){if(!ta)return;ta=0;await sb(me.balance+tw);fx(1);$('tOut').classList.add('hid');$('tGo').classList.remove('hid');dT()}
+
 async function rC(){const b=+$('cB').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');cb=b;await sb(me.balance-b);ml=1;cp=Math.random()<.15?1.05:+(1.1+Math.random()*4.5).toFixed(2);$('cGo').classList.add('hid');$('cOut').classList.remove('hid');$('cM').style.color='#10b981';$('rE').innerText='🚀🔥';tm=setInterval(()=>{ml=+(ml+.04).toFixed(2);$('cM').innerText=ml.toFixed(2)+'x';$('cOut').innerText='سحب ('+Math.floor(cb*ml)+')';if(ml>=cp){clearInterval(tm);fx(0);$('cM').style.color='#ef4444';$('rE').innerText='💥';$('cS').innerText='انفجر عند '+cp+'x';$('cOut').classList.add('hid');$('cGo').classList.remove('hid')}},100)}
 async function oC(){clearInterval(tm);const w=Math.floor(cb*ml);await sb(me.balance+w);fx(1);$('rE').innerText='🎉';$('cS').innerText='ربحت '+w;$('cOut').classList.add('hid');$('cGo').classList.remove('hid')}
 function dM(){$('mG').innerHTML='';for(let i=0;i<25;i++)$('mG').innerHTML+=`<div class="cel" id="c${i}" onclick="hM(${i})">❓</div>`}
