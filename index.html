@@ -1,186 +1,129 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة فورسا | Forsa Games</title>
-  <style>
-    :root { --bg: #0b0f19; --card: #151c2c; --card-hover: #1e293b; --primary: #10b981; --gold: #fbbf24; --danger: #ef4444; --text: #f8fafc; }
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); margin: 0; padding: 0; text-align: center; }
-    .hidden { display: none !important; }
-    
-    /* الشريط العلوي */
-    .navbar { background: var(--card); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 20px; font-weight: bold; color: var(--gold); }
-    .wallet { background: #0f172a; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--gold); color: var(--gold); font-weight: bold; font-size: 15px; }
-    .btn-sm { background: #334155; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; margin-right: 6px; }
-    
-    /* الحاويات والأزرار */
-    .container { max-width: 480px; margin: 20px auto; padding: 0 15px; }
-    .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); border: 1px solid #1e293b; }
-    input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 16px; text-align: center; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 8px; transition: 0.2s; }
-    .btn:active { transform: scale(0.98); }
-    .btn-gold { background: linear-gradient(45deg, #f59e0b, #fbbf24); color: #000; }
-    .btn-danger { background: var(--danger); }
-    .btn-outline { background: transparent; border: 1px solid #475569; margin-top: 12px; }
-
-    /* قائمة الألعاب */
-    .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
-    .game-tile { background: linear-gradient(145deg, #1e293b, #151c2c); padding: 20px 10px; border-radius: 14px; border: 1px solid #334155; cursor: pointer; transition: 0.2s; }
-    .game-tile:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .game-icon { font-size: 36px; margin-bottom: 8px; }
-
-    /* لعبة الصاروخ */
-    .rocket-screen { background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%); height: 180px; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 15px 0; border: 1px solid #334155; position: relative; }
-    .multiplier { font-size: 42px; font-weight: bold; color: var(--primary); }
-    .crashed { color: var(--danger) !important; }
-
-    /* لعبة الألغام */
-    .mines-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 15px 0; }
-    .mine-cell { aspect-ratio: 1; background: #1e293b; border-radius: 8px; border: 1px solid #334155; font-size: 22px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
-    .mine-cell.safe { background: #064e3b; border-color: var(--primary); }
-    .mine-cell.bomb { background: #7f1d1d; border-color: var(--danger); }
-
-    /* المتصدرين */
-    .leader-row { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #1e293b; font-size: 14px; }
-    .leader-row:last-child { border-bottom: none; }
-    .status-msg { font-size: 13px; color: #38bdf8; margin-top: 10px; min-height: 18px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة فورسا</title>
+<style>
+:root{--bg:#0b0f19;--card:#151c2c;--primary:#10b981;--gold:#fbbf24;--danger:#ef4444;--text:#f8fafc}
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:var(--bg);color:var(--text);margin:0;text-align:center}
+.hidden{display:none!important}
+.nav{background:var(--card);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b}
+.wal{background:#0f172a;padding:5px 12px;border-radius:20px;border:1px solid var(--gold);color:var(--gold);font-weight:bold}
+.box{max-width:450px;margin:15px auto;padding:0 12px}
+.card{background:var(--card);border-radius:15px;padding:18px;margin-bottom:14px;border:1px solid #1e293b}
+input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;text-align:center}
+.btn{background:var(--primary);color:#fff;border:none;padding:13px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;width:100%;margin-top:6px}
+.gold{background:var(--gold);color:#000}
+.out{background:transparent;border:1px solid #475569;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{background:#1e293b;padding:18px 8px;border-radius:12px;border:1px solid #334155;cursor:pointer}
+.scr{background:#090d16;height:150px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:12px 0;border:1px solid #334155}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.cell{aspect-ratio:1;background:#1e293b;border-radius:8px;border:1px solid #334155;font-size:20px;display:flex;justify-content:center;align-items:center;cursor:pointer}
+.safe{background:#064e3b;border-color:var(--primary)}
+.bomb{background:#7f1d1d;border-color:var(--danger)}
+.row{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #1e293b;font-size:14px}
+</style>
 </head>
 <body>
-
-  <!-- الشريط العلوي -->
-  <div class="navbar hidden" id="topNav">
-    <div class="logo">⚡ فورسا</div>
-    <div style="display:flex; align-items:center;">
-      <div class="wallet">🪙 <span id="navBalance">0</span></div>
-      <button class="btn-sm" onclick="logout()">خروج</button>
-    </div>
+<div class="nav hidden" id="nav">
+  <strong style="color:var(--gold);font-size:18px">⚡ فورسا</strong>
+  <div><span class="wal">🪙 <span id="bal">0</span></span> <button onclick="location.reload()" style="background:#334155;color:#fff;border:0;padding:5px 10px;border-radius:6px">خروج</button></div>
+</div>
+<div class="box">
+  <div class="card" id="vLogin">
+    <h2 style="color:var(--gold)">⚡ منصة فورسا</h2>
+    <p style="color:#94a3b8;font-size:14px">منصة الألعاب التفاعلية بالنقاط الافتراضية</p>
+    <input id="uIn" placeholder="اكتب اسمك (مثال: Samo7)">
+    <button class="btn" onclick="login()">دخول للمنصة</button>
+    <div id="st" style="color:#38bdf8;font-size:13px;margin-top:8px"></div>
   </div>
-
-  <div class="container">
-    <!-- شاشة تسجيل الدخول -->
-    <div class="card" id="loginView">
-      <h1 style="color: var(--gold); margin-bottom: 5px;">⚡ منصة فورسا</h1>
-      <p style="color: #94a3b8; font-size: 14px;">الجيل الجديد من الألعاب التفاعلية بالنقاط الافتراضية</p>
-      <input type="text" id="usernameInput" placeholder="أدخل اسم اللاعب (مثال: Samo7)">
-      <button class="btn" onclick="login()">دخول إلى المنصة</button>
-      <div class="status-msg" id="loginStatus"></div>
+  <div id="vLobby" class="hidden">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px">
+      <span>أهلاً <strong id="uName" style="color:var(--gold)"></strong></span>
+      <button onclick="freePts()" style="background:#059669;color:#fff;border:0;padding:6px 10px;border-radius:8px">+50 مجاناً</button>
     </div>
-
-    <!-- الشاشة الرئيسية (اللوبي) -->
-    <div id="lobbyView" class="hidden">
-      <div class="card" style="padding: 15px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span>مرحباً بك، <strong id="lobbyUsername" style="color:var(--gold);"></strong></span>
-          <button class="btn-sm" style="background:#059669;" onclick="addFreePoints()">+50 نقطة مجانية</button>
-        </div>
-      </div>
-
-      <h3 style="text-align:right; margin: 10px 5px;">🎮 اختر لعبتك المفضلة</h3>
-      <div class="games-grid">
-        <div class="game-tile" onclick="openGame('crash')">
-          <div class="game-icon">🚀</div>
-          <strong>لعبة الصاروخ</strong>
-          <div style="font-size:12px; color:#94a3b8; margin-top:4px;">اضرب رصيدك حتى 10x</div>
-        </div>
-        <div class="game-tile" onclick="openGame('mines')">
-          <div class="game-icon">💣</div>
-          <strong>حقل الألغام</strong>
-          <div style="font-size:12px; color:#94a3b8; margin-top:4px;">اكتشف الجواهر واربح</div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top: 20px;">
-        <h4 style="margin: 0 0 10px 0; color: var(--gold);">🏆 قائمة المتصدرين</h4>
-        <div id="leaderboardList">جاري التحميل...</div>
-      </div>
+    <div class="grid">
+      <div class="tile" onclick="go('Crash')"><div style="font-size:32px">🚀</div><strong>الصاروخ</strong></div>
+      <div class="tile" onclick="go('Mines')"><div style="font-size:32px">💣</div><strong>الألغام</strong></div>
     </div>
-
-    <!-- لعبة الصاروخ (Crash) -->
-    <div class="card hidden" id="crashView">
-      <h3 style="margin-top:0;">🚀 لعبة الصاروخ (Crash)</h3>
-      <div class="rocket-screen">
-        <div id="rocketEmoji" style="font-size: 34px; margin-bottom: 5px;">🚀</div>
-        <div class="multiplier" id="crashMult">1.00x</div>
-        <div id="crashMsg" style="font-size: 13px; color: #94a3b8; margin-top: 5px;">جاهز للإقلاع</div>
-      </div>
-      <input type="number" id="crashBet" value="10" min="5" placeholder="مبلغ النقاط">
-      <button class="btn" id="crashStartBtn" onclick="startCrash()">ابدأ الإقلاع</button>
-      <button class="btn btn-gold hidden" id="crashCashoutBtn" onclick="cashoutCrash()">سحب الأرباح الآن!</button>
-      <button class="btn btn-outline" onclick="backToLobby()">العودة للقائمة الرئيسية</button>
-    </div>
-
-    <!-- لعبة الألغام (Mines) -->
-    <div class="card hidden" id="minesView">
-      <h3 style="margin-top:0;">💣 حقل الألغام (Mines)</h3>
-      <p style="font-size: 13px; color: #94a3b8; margin: 5px 0;">يوجد 5 قنابل مخفية. افتح الجواهر وضاعف نقاطك!</p>
-      <div style="color: var(--gold); font-weight: bold; margin: 8px 0;">الربح الحالي: <span id="minesCurrentWin">0</span> نقطة</div>
-      <div class="mines-grid" id="minesGrid"></div>
-      <input type="number" id="minesBet" value="10" min="5" placeholder="مبلغ النقاط">
-      <button class="btn" id="minesStartBtn" onclick="startMines()">ابدأ جولة جديدة</button>
-      <button class="btn btn-gold hidden" id="minesCashoutBtn" onclick="cashoutMines()">سحب الأرباح</button>
-      <button class="btn btn-outline" onclick="backToLobby()">العودة للقائمة الرئيسية</button>
-    </div>
+    <div class="card" style="margin-top:15px"><h4 style="margin:0 0 8px;color:var(--gold)">🏆 المتصدرون</h4><div id="top"></div></div>
   </div>
+  <div class="card hidden" id="vCrash">
+    <h3>🚀 لعبة الصاروخ</h3>
+    <div class="scr"><div id="rEmo" style="font-size:30px">🚀</div><div id="cMult" style="font-size:38px;font-weight:bold;color:var(--primary)">1.00x</div><div id="cMsg" style="font-size:12px;color:#94a3b8">جاهز</div></div>
+    <input type="number" id="cBet" value="10">
+    <button class="btn" id="cGo" onclick="runCrash()">إقلاع</button>
+    <button class="btn gold hidden" id="cOut" onclick="outCrash()">سحب</button>
+    <button class="btn out" onclick="go('Lobby')">رجوع</button>
+  </div>
+  <div class="card hidden" id="vMines">
+    <h3>💣 حقل الألغام</h3>
+    <div style="color:var(--gold);font-weight:bold">الربح: <span id="mWin">0</span></div>
+    <div class="mgrid" id="mGrid"></div>
+    <input type="number" id="mBet" value="10">
+    <button class="btn" id="mGo" onclick="runMines()">ابدأ</button>
+    <button class="btn gold hidden" id="mOut" onclick="outMines()">سحب</button>
+    <button class="btn out" onclick="go('Lobby')">رجوع</button>
+  </div>
+</div>
+<script>
+const U='https://'+'yvxdftletzkdtyvqkjec.supabase.co/rest/v1/profiles';
+const K='sb_publishable_VMI3umbyNO3vOlYaVyQGKw_vCZK04o2';
+const H={'apikey':K,'Content-Type':'application/json','Prefer':'return=representation'};
+let me=null,tm=null,ml=1,cp=1,cb=0,ma=false,bm=[],mw=0;
+const $=id=>document.getElementById(id);
 
-  <script>
-    const API_URL = 'https://' + 'yvxdftletzkdtyvqkjec.supabase.co/rest/v1/profiles';
-    const API_KEY = 'sb_publishable_VMI3umbyNO3vOlYaVyQGKw_vCZK04o2';
-    const HEADERS = { 'apikey': API_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
-
-    let user = null;
-
-    async function updateDBBalance(newBal) {
-      newBal = Math.floor(Math.max(0, newBal));
-      const res = await fetch(API_URL + '?id=eq.' + user.id, {
-        method: 'PATCH', headers: HEADERS, body: JSON.stringify({ balance: newBal })
-      });
-      const data = await res.json();
-      if (res.ok && data.length > 0) {
-        user = data[0];
-        document.getElementById('navBalance').innerText = user.balance;
-      }
-    }
-
-    async function login() {
-      const username = document.getElementById('usernameInput').value.trim();
-      const status = document.getElementById('loginStatus');
-      if (!username) return status.innerText = '⚠️ اكتب اسمك أولاً';
-      status.innerText = '⏳ جاري الدخول...';
-
-      const res = await fetch(API_URL + '?username=eq.' + encodeURIComponent(username) + '&select=*', { headers: HEADERS });
-      const users = await res.json();
-
-      if (users.length > 0) {
-        user = users[0];
-      } else {
-        const cRes = await fetch(API_URL, { method: 'POST', headers: HEADERS, body: JSON.stringify({ username, balance: 100 }) });
-        const created = await cRes.json();
-        user = created[0];
-      }
-
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('topNav').classList.remove('hidden');
-      document.getElementById('lobbyUsername').innerText = user.username;
-      document.getElementById('navBalance').innerText = user.balance;
-      backToLobby();
-    }
-
-    function logout() { location.reload(); }
-
-    async function addFreePoints() {
-      await updateDBBalance(user.balance + 50);
-      alert('🎁 تم إضافة 50 نقطة افتراضية مجانية لرصيدك!');
-      loadLeaderboard();
-    }
-
-    async function loadLeaderboard() {
-      const res = await fetch(API_URL + '?select=username,balance&order=balance.desc&limit=5', { headers: HEADERS });
-      const top = await res.json();
-      const list = document.getElementById('leaderboardList');
-      list.innerHTML = top.map((p, i) => `
-        <div class="leader-row">
-          <span>${i === 0 ? '👑' : '#' + (i + 1)} ${p.username}</span>
+async function setBal(b){
+  b=Math.floor(Math.max(0,b));
+  const r=await fetch(U+'?id=eq.'+me.id,{method:'PATCH',headers:H,body:JSON.stringify({balance:b})});
+  const d=await r.json();if(r.ok&&d[0]){me=d[0];$('bal').innerText=me.balance}
+}
+async function login(){
+  const n=$('uIn').value.trim();if(!n)return $('st').innerText='اكتب اسمك';
+  $('st').innerText='جاري الدخول...';
+  const r=await fetch(U+'?username=eq.'+encodeURIComponent(n)+'&select=*',{headers:H});
+  const d=await r.json();
+  if(d[0])me=d[0];else{const c=await fetch(U,{method:'POST',headers:H,body:JSON.stringify({username:n,balance:100})});me=(await c.json())[0]}
+  $('vLogin').classList.add('hidden');$('nav').classList.remove('hidden');
+  $('uName').innerText=me.username;$('bal').innerText=me.balance;go('Lobby');
+}
+async function freePts(){await setBal(me.balance+50);topList()}
+async function topList(){
+  const r=await fetch(U+'?select=username,balance&order=balance.desc&limit=5',{headers:H});
+  const d=await r.json();
+  $('top').innerHTML=d.map((x,i)=>`<div class="row"><span>#${i+1} ${x.username}</span><strong>${x.balance} 🪙</strong></div>`).join('');
+}
+function go(v){
+  clearInterval(tm);['Lobby','Crash','Mines'].forEach(x=>$('v'+x).classList.add('hidden'));
+  $('v'+v).classList.remove('hidden');if(v==='Lobby')topList();if(v==='Mines')drawM();
+}
+async function runCrash(){
+  const b=+$('cBet').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');
+  cb=b;await setBal(me.balance-b);ml=1;cp=Math.random()<.15?1.05:+(1.1+Math.random()*4).toFixed(2);
+  $('cGo').classList.add('hidden');$('cOut').classList.remove('hidden');$('cMult').style.color='var(--primary)';$('rEmo').innerText='🚀🔥';
+  tm=setInterval(()=>{
+    ml=+(ml+.04).toFixed(2);$('cMult').innerText=ml.toFixed(2)+'x';$('cOut').innerText='سحب ('+Math.floor(cb*ml)+')';
+    if(ml>=cp){clearInterval(tm);$('cMult').style.color='var(--danger)';$('rEmo').innerText='💥';$('cMsg').innerText='انفجر عند '+cp+'x';$('cOut').classList.add('hidden');$('cGo').classList.remove('hidden')}
+  },100);
+}
+async function outCrash(){
+  clearInterval(tm);const w=Math.floor(cb*ml);await setBal(me.balance+w);
+  $('rEmo').innerText='🎉';$('cMsg').innerText='ربحت '+w+' نقطة!';$('cOut').classList.add('hidden');$('cGo').classList.remove('hidden');
+}
+function drawM(){$('mGrid').innerHTML='';for(let i=0;i<25;i++)$('mGrid').innerHTML+=`<div class="cell" id="c${i}" onclick="hitM(${i})">❓</div>`}
+async function runMines(){
+  const b=+$('mBet').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');
+  mw=b;await setBal(me.balance-b);bm=[];while(bm.length<5){let r=Math.floor(Math.random()*25);if(!bm.includes(r))bm.push(r)}
+  ma=true;drawM();$('mWin').innerText=mw;$('mGo').classList.add('hidden');$('mOut').classList.remove('hidden');
+}
+function hitM(i){
+  if(!ma)return;const c=$('c'+i);if(c.innerText!=='❓')return;
+  if(bm.includes(i)){ma=false;bm.forEach(x=>{$('c'+x).innerText='💣';$('c'+x).classList.add('bomb')});$('mWin').innerText='0 (خسرت!)';$('mOut').classList.add('hidden');$('mGo').classList.remove('hidden')}
+  else{c.innerText='💎';c.classList.add('safe');mw=Math.floor(mw*1.25);$('mWin').innerText=mw}
+}
+async function outMines(){if(!ma)return;ma=false;await setBal(me.balance+mw);$('mOut').classList.add('hidden');$('mGo').classList.remove('hidden')}
+</script>
+</body>
+</html>
