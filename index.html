@@ -1,1 +1,85 @@
-sb_publishable_VMI3umbyNO3vOlYaVyQGKw_vCZK04o2
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة فورسا للألعاب</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff; text-align: center; padding: 20px; margin: 0; }
+    .box { background: #1e293b; max-width: 400px; margin: 40px auto; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+    input { width: 85%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; font-size: 16px; text-align: center; }
+    button { background: #10b981; color: #fff; border: none; padding: 12px 25px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 90%; }
+    button:hover { background: #059669; }
+    .balance { font-size: 26px; color: #fbbf24; margin: 15px 0; font-weight: bold; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="loginBox">
+    <h2>🎮 منصة فورسا</h2>
+    <p>أدخل اسم المستخدم للدخول وتجربة الألعاب بالنقاط الافتراضية</p>
+    <input type="text" id="usernameInput" placeholder="اكتب اسمك هنا...">
+    <button onclick="login()">دخول للمنصة</button>
+  </div>
+
+  <div class="box hidden" id="gameBox">
+    <h3>مرحباً، <span id="playerName"></span> 👋</h3>
+    <div class="balance">رصيد النقاط: <span id="playerBalance">0</span></div>
+    <hr style="border-color: #334155; margin: 20px 0;">
+    <h4>🎲 لعبة الحظ التجريبية</h4>
+    <p>اضغط لربح أو خسارة 10 نقاط افتراضية وتحديث قاعدة البيانات</p>
+    <button onclick="playGame()">العب الآن (+10 أو -10)</button>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_VMI3umbyNO3vOlYaVyQGKw_vCZK04o2';
+    
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let currentUser = null;
+
+    async function login() {
+      const username = document.getElementById('usernameInput').value.trim();
+      if (!username) return alert('الرجاء كتابة اسم المستخدم');
+
+      let { data, error } = await supabaseClient.from('profiles').select('*').eq('username', username).single();
+      
+      if (!data) {
+        const res = await supabaseClient.from('profiles').insert([{ username: username, balance: 100 }]).select().single();
+        data = res.data;
+      }
+
+      if (data) {
+        currentUser = data;
+        document.getElementById('playerName').innerText = currentUser.username;
+        document.getElementById('playerBalance').innerText = currentUser.balance;
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('gameBox').classList.remove('hidden');
+      } else {
+        alert('حدث خطأ في الاتصال بقاعدة البيانات');
+      }
+    }
+
+    async function playGame() {
+      const change = Math.random() > 0.5 ? 10 : -10;
+      const newBalance = Math.max(0, currentUser.balance + change);
+      
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .update({ balance: newBalance })
+        .eq('id', currentUser.id)
+        .select()
+        .single();
+
+      if (data) {
+        currentUser = data;
+        document.getElementById('playerBalance').innerText = currentUser.balance;
+        alert(change > 0 ? 'مبروك! ربحت 10 نقاط 🎉' : 'حظاً أوفر! خسرت 10 نقاط');
+      }
+    }
+  </script>
+
+</body>
+</html>
