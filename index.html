@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>منصة فورسا للألعاب</title>
-  <script src="https://jsdelivr.net"></script>
+  <script id="sb-script"></script>
+  <script>
+    document.getElementById('sb-script').src = 'https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  </script>
   <style>
     body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff; text-align: center; padding: 20px; margin: 0; }
     .box { background: #1e293b; max-width: 400px; margin: 40px auto; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
@@ -34,20 +37,35 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_URL = 'https://' + 'yvxdftletzkdtyvqkjec.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_VMI3umbyNO3vOlYaVyQGKw_vCZK04o2';
     
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let supabaseClient = null;
     let currentUser = null;
+
+    function initSupabase() {
+      if (!supabaseClient && window.supabase) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+      return supabaseClient;
+    }
 
     async function login() {
       const username = document.getElementById('usernameInput').value.trim();
       if (!username) return alert('الرجاء كتابة اسم المستخدم');
-
-      let { data, error } = await supabaseClient.from('profiles').select('*').eq('username', username).single();
       
+      const client = initSupabase();
+      if (!client) return alert('جاري تحميل الاتصال، انتظر ثانيتين واضغط دخول مرة أخرى');
+
+      let { data, error } = await client.from('profiles').select('*').eq('username', username).maybeSingle();
+      
+      if (error) {
+        return alert('خطأ من قاعدة البيانات: ' + error.message);
+      }
+
       if (!data) {
-        const res = await supabaseClient.from('profiles').insert([{ username: username, balance: 100 }]).select().single();
+        const res = await client.from('profiles').insert([{ username: username, balance: 100 }]).select().single();
+        if (res.error) return alert('خطأ أثناء إنشاء الحساب: ' + res.error.message);
         data = res.data;
       }
 
@@ -57,21 +75,22 @@
         document.getElementById('playerBalance').innerText = currentUser.balance;
         document.getElementById('loginBox').classList.add('hidden');
         document.getElementById('gameBox').classList.remove('hidden');
-      } else {
-        alert('حدث خطأ في الاتصال بقاعدة البيانات');
       }
     }
 
     async function playGame() {
+      const client = initSupabase();
       const change = Math.random() > 0.5 ? 10 : -10;
       const newBalance = Math.max(0, currentUser.balance + change);
       
-      const { data, error } = await supabaseClient
+      const { data, error } = await client
         .from('profiles')
         .update({ balance: newBalance })
         .eq('id', currentUser.id)
         .select()
         .single();
+
+      if (error) return alert('خطأ أثناء تحديث الرصيد: ' + error.message);
 
       if (data) {
         currentUser = data;
