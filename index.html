@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فورسا VIP</title><style>
+<title>فورسا VIP | Canvas</title><style>
 *{box-sizing:border-box;font-family:Tahoma,sans-serif}body{background:#090d16;color:#fff;margin:0;text-align:center}
 .hid{display:none!important}.shk{animation:s .3s}@keyframes s{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .nav{background:#131a29;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b}
@@ -8,13 +8,9 @@
 .box{max-width:450px;margin:10px auto;padding:0 8px}.crd{background:#131a29;border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid #1e293b}
 input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:15px;text-align:center}
 .btn{background:#10b981;color:#fff;border:0;padding:11px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;width:100%;margin-top:5px}
-.gld{background:linear-gradient(45deg,#d97706,#fbbf24);color:#000}.out{background:0;border:1px solid #475569;margin-top:6px}
+.gld{background:linear-gradient(45deg,#d97706,#fbbf24);color:#000;box-shadow:0 4px 14px rgba(251,191,36,.3)}.out{background:0;border:1px solid #475569;margin-top:6px}
 .grd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.til{background:#1e293b;padding:12px 6px;border-radius:12px;border:1px solid #334155;cursor:pointer}
-.hm-box{background:linear-gradient(180deg,#4c1d95,#1e1b4b);border:3px solid #fbbf24;border-radius:14px;padding:8px;margin:8px 0}
-.hm-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.hm-cel{aspect-ratio:1;background:rgba(15,23,42,.85);border-radius:6px;border:1px solid #6d28d9;font-size:20px;display:flex;justify-content:center;align-items:center;transition:.25s}
-.hm-win{background:#fbbf24!important;color:#000;transform:scale(1.1);box-shadow:0 0 10px #fbbf24}
-.hm-mult{background:radial-gradient(#f59e0b,#b45309)!important;color:#fff;font-size:12px;font-weight:bold;border-color:#fde047}
+canvas{width:100%;max-width:390px;background:radial-gradient(circle at top,#3b0764,#130724);border:3px solid #fbbf24;border-radius:14px;display:block;margin:8px auto;box-shadow:0 0 20px rgba(251,191,36,.25)}
 .tr-box{background:linear-gradient(180deg,#064e3b,#022c22);border:2px solid #10b981;border-radius:12px;padding:8px;margin:8px 0}
 .tr-row{display:grid;grid-template-columns:65px repeat(5,1fr);gap:4px;align-items:center;margin:3px 0;padding:3px;border-radius:6px;background:rgba(0,0,0,.3)}
 .tr-act{background:rgba(251,191,36,.2);border:1px solid #fbbf24}
@@ -27,30 +23,22 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #3
 </style></head><body>
 <div class="nav hid" id="nav"><strong style="color:#fbbf24">⚡ فورسا</strong><div><span class="wal">🪙 <span id="bal">0</span></span> <button onclick="location.reload()" style="background:#334155;color:#fff;border:0;padding:4px 8px;border-radius:6px">خروج</button></div></div>
 <div class="box" id="mb">
-  <div class="crd" id="vL"><h2 style="color:#fbbf24;margin:0">⚡ فورسا VIP</h2><p style="color:#94a3b8;font-size:12px">نقاط افتراضية ترفيهية</p><input id="uIn" placeholder="الاسم (Samo7)"><input id="pIn" type="password" placeholder="كلمة المرور (1234)"><button class="btn" onclick="lgn()">دخول / تسجيل</button><div id="st" style="color:#38bdf8;font-size:12px;margin-top:6px"></div></div>
+  <div class="crd" id="vL"><h2 style="color:#fbbf24;margin:0">⚡ فورسا VIP</h2><p style="color:#94a3b8;font-size:12px">محرك ألعاب تفاعلي بالنقاط الافتراضية</p><input id="uIn" placeholder="الاسم (Samo7)"><input id="pIn" type="password" placeholder="كلمة المرور (1234)"><button class="btn" onclick="lgn()">دخول / تسجيل</button><div id="st" style="color:#38bdf8;font-size:12px;margin-top:6px"></div></div>
   <div id="vB" class="hid">
     <div class="crd" style="display:flex;justify-content:space-between;align-items:center;padding:10px"><div><strong id="uN" style="color:#fbbf24"></strong> <span id="vip" style="background:#334155;padding:2px 6px;border-radius:6px;font-size:11px;color:#fbbf24"></span></div><button onclick="fPt()" style="background:#059669;color:#fff;border:0;padding:5px 8px;border-radius:6px;font-size:12px">+50 مجاناً</button></div>
-    <div class="grd"><div class="til" style="border-color:#fbbf24" onclick="go('H')">🍯 <strong>هاني ماني 1000</strong></div><div class="til" style="border-color:#10b981" onclick="go('T')">🍎 <strong>تفاحة الحظ (الشجرة)</strong></div><div class="til" onclick="go('C')">🚀 <strong>الصاروخ</strong></div><div class="til" onclick="go('M')">💣 <strong>الألغام</strong></div><div class="til" style="grid-column:span 2" onclick="go('W')">🎡 <strong>عجلة الحظ</strong></div></div>
+    <div class="grd"><div class="til" style="border-color:#fbbf24" onclick="go('H')">🍯 <strong>هاني ماني 1000</strong><div style="font-size:10px;color:#fbbf24">محرك Canvas 60FPS</div></div><div class="til" style="border-color:#10b981" onclick="go('T')">🍎 <strong>تفاحة الحظ (الشجرة)</strong></div><div class="til" onclick="go('C')">🚀 <strong>الصاروخ</strong></div><div class="til" onclick="go('M')">💣 <strong>الألغام</strong></div><div class="til" style="grid-column:span 2" onclick="go('W')">🎡 <strong>عجلة الحظ</strong></div></div>
     <div class="crd" style="margin-top:10px"><h4 style="margin:0 0 6px;color:#fbbf24">🏆 المتصدرون</h4><div id="top"></div></div>
   </div>
   <div class="crd hid" id="vH">
     <h3 style="color:#fbbf24;margin:0">🍯 Honey Money 1000</h3>
     <div id="hFS" style="color:#34d399;font-size:12px;font-weight:bold"></div>
-    <div class="hm-box"><div class="hm-grid" id="hG"></div></div>
-    <div id="hMsg" style="color:#fbbf24;font-weight:bold;font-size:13px;min-height:20px">طابق 8 رموز في أي مكان + مضاعفات حتى 1000x!</div>
+    <canvas id="hmCan" width="360" height="300"></canvas>
+    <div id="hMsg" style="color:#fbbf24;font-weight:bold;font-size:13px;min-height:20px">طابق 8 رموز + مضاعفات تصل إلى 1000x!</div>
     <input type="number" id="hB" value="10" min="5">
     <button class="btn gld" id="hGo" onclick="rH()">تدوير (SPIN) 🍯</button>
     <button class="btn out" onclick="go('B')">رجوع</button>
   </div>
-  <div class="crd hid" id="vT">
-    <h3 style="color:#10b981;margin:0">🍎 Apple of Fortune (الشجرة)</h3>
-    <div style="color:#fbbf24;font-weight:bold;margin:4px 0">الربح الحالي: <span id="tW">0</span> 🪙</div>
-    <div class="tr-box" id="tL"></div>
-    <input type="number" id="tB" value="10" min="5">
-    <button class="btn" id="tGo" onclick="rT()">ابدأ اللعبة</button>
-    <button class="btn gld hid" id="tOut" onclick="oT()">سحب الأرباح</button>
-    <button class="btn out" onclick="go('B')">رجوع</button>
-  </div>
+  <div class="crd hid" id="vT"><h3>🍎 تفاحة الحظ (الشجرة)</h3><div style="color:#fbbf24;font-weight:bold;margin:4px 0">الربح: <span id="tW">0</span> 🪙</div><div class="tr-box" id="tL"></div><input type="number" id="tB" value="10"><button class="btn" id="tGo" onclick="rT()">ابدأ اللعبة</button><button class="btn gld hid" id="tOut" onclick="oT()">سحب الأرباح</button><button class="btn out" onclick="go('B')">رجوع</button></div>
   <div class="crd hid" id="vC"><h3>🚀 الصاروخ</h3><div style="background:#060911;padding:15px;border-radius:10px;margin:8px 0"><div id="rE" style="font-size:26px">🚀</div><div id="cM" style="font-size:32px;font-weight:bold;color:#10b981">1.00x</div><div id="cS" style="font-size:12px;color:#94a3b8">جاهز</div></div><input type="number" id="cB" value="10"><button class="btn" id="cGo" onclick="rC()">إقلاع</button><button class="btn gld hid" id="cOut" onclick="oC()">سحب</button><button class="btn out" onclick="go('B')">رجوع</button></div>
   <div class="crd hid" id="vM"><h3>💣 الألغام</h3><div style="color:#fbbf24;font-weight:bold">الربح: <span id="mW">0</span></div><div class="mg" id="mG"></div><input type="number" id="mB" value="10"><button class="btn" id="mGo" onclick="rM()">ابدأ</button><button class="btn gld hid" id="mOut" onclick="oM()">سحب</button><button class="btn out" onclick="go('B')">رجوع</button></div>
   <div class="crd hid" id="vW"><h3>🎡 عجلة الحظ</h3><div class="whl" id="wE">🎯</div><div id="wS" style="color:#fbbf24;font-weight:bold;min-height:18px"></div><input type="number" id="wB" value="10"><button class="btn gld" id="wGo" onclick="rW()">أدر العجلة</button><button class="btn out" onclick="go('B')">رجوع</button></div>
@@ -58,82 +46,86 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #3
 <script>
 const U='https://'+'yvxdftletzkdtyvqkjec.supabase.co/rest/v1/profiles',K='sb_publishable_VMI3umbyNO3vOlYaVyQGKw_vCZK04o2',H={'apikey':K,'Content-Type':'application/json','Prefer':'return=representation'},$=i=>document.getElementById(i);
 let me=0,tm=0,ml=1,cp=1,cb=0,ma=0,bm=[],mw=0,ta=0,tl=0,tw=0,wd=0,fSpn=0,spn=0;
-function fx(w){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=w?650:160;o.connect(a.destination);o.start();setTimeout(()=>o.stop(),180)}catch(e){}if(!w){$('mb').classList.add('shk');setTimeout(()=>$('mb').classList.remove('shk'),300)}}
+function fx(w){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=w?680:160;o.connect(a.destination);o.start();setTimeout(()=>o.stop(),180)}catch(e){}if(!w){$('mb').classList.add('shk');setTimeout(()=>$('mb').classList.remove('shk'),300)}}
 function vp(){const b=me.balance;$('vip').innerText=b>=1e3?'أسطوري👑':b>=500?'ذهبي🥇':b>=200?'فضي🥈':'برونزي🥉'}
 async function sb(b){b=Math.floor(Math.max(0,b));const r=await fetch(U+'?id=eq.'+me.id,{method:'PATCH',headers:H,body:JSON.stringify({balance:b})}),d=await r.json();if(d[0]){me=d[0];$('bal').innerText=me.balance;vp()}}
 async function lgn(){const n=$('uIn').value.trim(),p=$('pIn').value.trim()||'1234';if(!n)return $('st').innerText='اكتب اسمك';$('st').innerText='جاري الدخول...';const r=await fetch(U+'?username=eq.'+encodeURIComponent(n)+'&select=*',{headers:H}),d=await r.json();if(d[0]){if(d[0].password&&d[0].password!==p)return $('st').innerText='كلمة مرور خاطئة';me=d[0]}else{const c=await fetch(U,{method:'POST',headers:H,body:JSON.stringify({username:n,password:p,balance:100})});me=(await c.json())[0]}$('vL').classList.add('hid');$('nav').classList.remove('hid');$('uN').innerText=me.username;$('bal').innerText=me.balance;vp();go('B')}
 async function fPt(){await sb(me.balance+50);fx(1);tp()}
 async function tp(){const r=await fetch(U+'?select=username,balance&order=balance.desc&limit=5',{headers:H}),d=await r.json();$('top').innerHTML=d.map((x,i)=>`<div class="row"><span>#${i+1} ${x.username}</span><strong>${x.balance}🪙</strong></div>`).join('')}
-function go(v){clearInterval(tm);['B','H','T','C','M','W'].forEach(x=>$('v'+x).classList.add('hid'));$('v'+v).classList.remove('hid');if(v=='B')tp();if(v=='M')dM();if(v=='H')dH();if(v=='T')dT()}
+function go(v){clearInterval(tm);['B','H','T','C','M','W'].forEach(x=>$('v'+x).classList.add('hid'));$('v'+v).classList.remove('hid');if(v=='B')tp();if(v=='M')dM();if(v=='H')initCanvas();if(v=='T')dT()}
 
-/* هاني ماني 1000 - شبكة 6x5 وتوالي السقوط */
-const hSyms=['🍇','🍉','🍓','🍌','👑','🍯','🐝'],hPay={'🍇':.25,'🍉':.4,'🍓':.5,'🍌':.8,'👑':1.5,'🍯':3};
-function rndSym(){const r=Math.random();return r<.24?'🍇':r<.46?'🍉':r<.66?'🍓':r<.82?'🍌':r<.92?'👑':r<.97?'🍯':'🐝'}
-function dH(){$('hG').innerHTML='';for(let i=0;i<30;i++)$('hG').innerHTML+=`<div class="hm-cel" id="hc${i}">${hSyms[i%6]}</div>`}
+/* محرك Canvas 60FPS للعبة هاني ماني 1000 */
+const ctx=$('hmCan').getContext('2d'),hPay={'🍇':.25,'🍉':.4,'🍓':.5,'🍌':.8,'👑':1.5,'🍯':3};
+let cTiles=[],parts=[],animId=null;
+function rndS(){const r=Math.random();return r<.24?'🍇':r<.46?'🍉':r<.66?'🍓':r<.82?'🍌':r<.91?'👑':r<.96?'🍯':'🐝'}
+function mkTile(c,r,s,yOff){return{c,r,s,x:c*60+30,y:r*60+30-yOff,ty:r*60+30,vy:0,sc:1,win:0}}
+function initCanvas(){
+  cTiles=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++)cTiles.push(mkTile(c,r,rndS(),(5-r)*65+c*15));
+  if(!animId)loopCanvas();
+}
+function spawnBoom(x,y){for(let i=0;i<14;i++){let a=Math.random()*6.28,sp=2+Math.random()*4;parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:25})}}
+function loopCanvas(){
+  ctx.clearRect(0,0,360,300);
+  ctx.strokeStyle='rgba(251,191,36,0.12)';
+  for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(i*60,0);ctx.lineTo(i*60,300);ctx.stroke()}
+  for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,i*60);ctx.lineTo(360,i*60);ctx.stroke()}
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  cTiles.forEach(t=>{
+    if(t.y<t.ty){t.vy+=1.8;t.y+=t.vy;if(t.y>=t.ty){t.y=t.ty;t.vy=t.vy>6?-t.vy*.28:0}}
+    if(t.win)t.sc=1+Math.sin(Date.now()/60)*.18;
+    ctx.save();ctx.translate(t.x,t.y);ctx.scale(t.sc,t.sc);
+    if(t.s.startsWith('M:')){
+      ctx.fillStyle='#d97706';ctx.beginPath();ctx.arc(0,0,23,0,6.28);ctx.fill();
+      ctx.strokeStyle='#fef08a';ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font='bold 13px Tahoma';ctx.fillText(t.s.split(':')[1]+'x',0,1);
+    }else{ctx.font='30px Arial';ctx.fillText(t.s,0,2)}
+    ctx.restore();
+  });
+  parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.life--;ctx.fillStyle=`rgba(251,191,36,${p.life/25})`;ctx.beginPath();ctx.arc(p.x,p.y,3,0,6.28);ctx.fill();return p.life>0});
+  animId=requestAnimationFrame(loopCanvas);
+}
 async function rH(){
   if(spn)return;const b=+$('hB').value;
   if(fSpn<=0&&(!b||b>me.balance))return alert('الرصيد لا يكفي');
-  spn=1;$('hGo').disabled=1;$('hMsg').innerText='جاري السقوط...';
+  spn=1;$('hGo').disabled=1;$('hMsg').innerText='تتساقط الرموز...';
   if(fSpn>0){fSpn--;$('hFS').innerText='🎁 لفات مجانية: '+fSpn}else{await sb(me.balance-b);$('hFS').innerText=''}
-  let g=[];for(let i=0;i<30;i++){const el=$('hc'+i);el.className='hm-cel';let s=rndSym();if(Math.random()<.08){let m=[2,5,10,25,50,100,1000][Math.floor(Math.random()*(Math.random()<.92?4:7))];s='M:'+m}g.push(s);renderHC(i,s)}
-  await cascadeHoney(g,b,0,0);
-}
-function renderHC(i,s){const el=$('hc'+i);if(s.startsWith('M:')){el.className='hm-cel hm-mult';el.innerText=s.split(':')[1]+'x'}else{el.className='hm-cel';el.innerText=s}}
-async function cascadeHoney(g,b,accWin,multSum){
-  await new Promise(r=>setTimeout(r,450));
-  let counts={},bees=0;g.forEach(s=>{if(s==='🐝')bees++;else if(!s.startsWith('M:'))counts[s]=(counts[s]||0)+1});
-  let winSyms=Object.keys(counts).filter(k=>counts[k]>=8);
-  if(winSyms.length>0){
-    let stepWin=0;winSyms.forEach(k=>{stepWin+=b*hPay[k]*(counts[k]>=12?3:counts[k]>=10?2:1)});
-    for(let i=0;i<30;i++)if(winSyms.includes(g[i]))$('hc'+i).classList.add('hm-win');
-    fx(1);await new Promise(r=>setTimeout(r,400));
-    for(let i=0;i<30;i++)if(winSyms.includes(g[i])){g[i]=rndSym();renderHC(i,g[i])}
-    return cascadeHoney(g,b,accWin+stepWin,multSum);
+  cTiles=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++){
+    let s=rndS();if(Math.random()<.08){let m=[2,5,10,25,50,100,1000][Math.floor(Math.random()*(Math.random()<.92?4:7))];s='M:'+m}
+    cTiles.push(mkTile(c,r,s,(5-r)*75+c*20));
   }
-  g.forEach(s=>{if(s.startsWith('M:'))multSum+=+s.split(':')[1]});
+  await cascadeCanvas(b,0,0);
+}
+async function cascadeCanvas(b,accWin,multSum){
+  await new Promise(r=>setTimeout(r,650));
+  let counts={},bees=0;cTiles.forEach(t=>{if(t.s==='🐝')bees++;else if(!t.s.startsWith('M:'))counts[t.s]=(counts[t.s]||0)+1});
+  let wins=Object.keys(counts).filter(k=>counts[k]>=8);
+  if(wins.length>0){
+    let stepW=0;wins.forEach(k=>{stepW+=b*hPay[k]*(counts[k]>=12?3:counts[k]>=10?2:1)});
+    cTiles.forEach(t=>{if(wins.includes(t.s)){t.win=1;spawnBoom(t.x,t.y)}});
+    fx(1);await new Promise(r=>setTimeout(r,450));
+    for(let c=0;c<6;c++){
+      let col=cTiles.filter(t=>t.c===c&&!wins.includes(t.s));
+      let miss=5-col.length;
+      for(let i=0;i<miss;i++)col.unshift(mkTile(c,0,rndS(),(miss-i)*65));
+      col.forEach((t,r)=>{t.r=r;t.ty=r*60+30;t.win=0;t.sc=1});
+      cTiles=cTiles.filter(t=>t.c!==c).concat(col);
+    }
+    return cascadeCanvas(b,accWin+stepW,multSum);
+  }
+  cTiles.forEach(t=>{if(t.s.startsWith('M:'))multSum+=+t.s.split(':')[1]});
   if(bees>=4){fSpn+=10;$('hFS').innerText='🎉 10 لفات مجانية! ('+fSpn+')';fx(1)}
-  let finalWin=accWin*(multSum>0?multSum:1);
-  if(finalWin>0){finalWin=Math.floor(finalWin);await sb(me.balance+finalWin);fx(1);$('hMsg').innerText=`🔥 ربحت ${finalWin} نقطة! ${multSum>0?'(مضاعف '+multSum+'x)':''}`}
-  else $('hMsg').innerText='حظاً أوفر! أعد التدوير';
+  let finalW=Math.floor(accWin*(multSum>0?multSum:1));
+  if(finalW>0){await sb(me.balance+finalW);fx(1);$('hMsg').innerText=`🔥 فوز ضخم! +${finalW} نقطة ${multSum>0?'(مضاعف '+multSum+'x)':''}`}
+  else $('hMsg').innerText='أعد التدوير!';
   spn=0;$('hGo').disabled=0;
 }
 
-/* تفاحة الحظ (الشجرة - 10 مستويات × 5 تفاحات) */
-const trM=[1.23,1.54,1.93,2.41,4.02,6.71,11.18,27.97,69.93,349.68];
-const trBad=[1,1,1,1,2,2,2,3,3,4];
-let trBoard=[];
-function dT(){
-  let html='';
-  for(let r=9;r>=0;r--){
-    let act=(ta&&tl===r);
-    html+=`<div class="tr-row ${act?'tr-act':''}"><span style="font-size:11px;color:#fbbf24">${trM[r]}x</span>`;
-    for(let c=0;c<5;c++){
-      let icon='🍏';
-      if(trBoard[r]){icon=trBoard[r][c]==='G'?'🍎':trBoard[r][c]==='B'?'🐛':'🍏'}
-      html+=`<div class="tr-apl" onclick="pT(${r},${c})">${icon}</div>`;
-    }
-    html+='</div>';
-  }
-  $('tL').innerHTML=html;
-}
-async function rT(){
-  const b=+$('tB').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');
-  tw=b;tl=0;ta=1;trBoard=[];await sb(me.balance-b);
-  $('tW').innerText=tw;$('tGo').classList.add('hid');$('tOut').classList.remove('hid');dT();
-}
-function pT(r,c){
-  if(!ta||r!==tl)return;
-  let bads=[];while(bads.length<trBad[r]){let x=Math.floor(Math.random()*5);if(!bads.includes(x))bads.push(x)}
-  trBoard[r]=Array(5).fill('G');bads.forEach(x=>trBoard[r][x]='B');
-  if(bads.includes(c)){
-    ta=0;fx(0);$('tW').innerText='0 (تفاحة فاسدة 🐛!)';$('tOut').classList.add('hid');$('tGo').classList.remove('hid');dT();
-  }else{
-    fx(1);tw=Math.floor(+$('tB').value*trM[r]);$('tW').innerText=tw;tl++;
-    if(tl>=10)oT();else dT();
-  }
-}
+/* تفاحة الحظ (الشجرة) */
+const trM=[1.23,1.54,1.93,2.41,4.02,6.71,11.18,27.97,69.93,349.68],trBad=[1,1,1,1,2,2,2,3,3,4];let trBoard=[];
+function dT(){let h='';for(let r=9;r>=0;r--){let act=(ta&&tl===r);h+=`<div class="tr-row ${act?'tr-act':''}"><span style="font-size:11px;color:#fbbf24">${trM[r]}x</span>`;for(let c=0;c<5;c++){let ic='🍏';if(trBoard[r])ic=trBoard[r][c]==='G'?'🍎':trBoard[r][c]==='B'?'🐛':'🍏';h+=`<div class="tr-apl" onclick="pT(${r},${c})">${ic}</div>`}h+='</div>'}$('tL').innerHTML=h}
+async function rT(){const b=+$('tB').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');tw=b;tl=0;ta=1;trBoard=[];await sb(me.balance-b);$('tW').innerText=tw;$('tGo').classList.add('hid');$('tOut').classList.remove('hid');dT()}
+function pT(r,c){if(!ta||r!==tl)return;let bads=[];while(bads.length<trBad[r]){let x=Math.floor(Math.random()*5);if(!bads.includes(x))bads.push(x)}trBoard[r]=Array(5).fill('G');bads.forEach(x=>trBoard[r][x]='B');if(bads.includes(c)){ta=0;fx(0);$('tW').innerText='0 (تفاحة فاسدة 🐛!)';$('tOut').classList.add('hid');$('tGo').classList.remove('hid');dT()}else{fx(1);tw=Math.floor(+$('tB').value*trM[r]);$('tW').innerText=tw;tl++;tl>=10?oT():dT()}}
 async function oT(){if(!ta)return;ta=0;await sb(me.balance+tw);fx(1);$('tOut').classList.add('hid');$('tGo').classList.remove('hid');dT()}
-
 async function rC(){const b=+$('cB').value;if(!b||b>me.balance)return alert('الرصيد لا يكفي');cb=b;await sb(me.balance-b);ml=1;cp=Math.random()<.15?1.05:+(1.1+Math.random()*4.5).toFixed(2);$('cGo').classList.add('hid');$('cOut').classList.remove('hid');$('cM').style.color='#10b981';$('rE').innerText='🚀🔥';tm=setInterval(()=>{ml=+(ml+.04).toFixed(2);$('cM').innerText=ml.toFixed(2)+'x';$('cOut').innerText='سحب ('+Math.floor(cb*ml)+')';if(ml>=cp){clearInterval(tm);fx(0);$('cM').style.color='#ef4444';$('rE').innerText='💥';$('cS').innerText='انفجر عند '+cp+'x';$('cOut').classList.add('hid');$('cGo').classList.remove('hid')}},100)}
 async function oC(){clearInterval(tm);const w=Math.floor(cb*ml);await sb(me.balance+w);fx(1);$('rE').innerText='🎉';$('cS').innerText='ربحت '+w;$('cOut').classList.add('hid');$('cGo').classList.remove('hid')}
 function dM(){$('mG').innerHTML='';for(let i=0;i<25;i++)$('mG').innerHTML+=`<div class="cel" id="c${i}" onclick="hM(${i})">❓</div>`}
